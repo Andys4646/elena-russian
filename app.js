@@ -8,6 +8,47 @@
 // rom = romanised pronunciation (so beginners can read it)
 // en  = English meaning
 
+// The 33 letters of the Russian (Cyrillic) alphabet, in order.
+// ru  = upper + lower case pair (shown big)
+// rom = the letter's NAME, romanised (this is what the audio says)
+// en  = the SOUND it makes, with an English example
+// say = what text-to-speech should pronounce (the letter name)
+const ALPHABET = [
+  { ru: "А а", rom: "ah",            en: "a — like in 'car'",            say: "а" },
+  { ru: "Б б", rom: "beh",           en: "b — like in 'bat'",            say: "б" },
+  { ru: "В в", rom: "veh",           en: "v — like in 'van'",            say: "в" },
+  { ru: "Г г", rom: "geh",           en: "g — like in 'go'",             say: "г" },
+  { ru: "Д д", rom: "deh",           en: "d — like in 'dog'",            say: "д" },
+  { ru: "Е е", rom: "yeh",           en: "ye — like in 'yes'",           say: "е" },
+  { ru: "Ё ё", rom: "yo",            en: "yo — like in 'your'",          say: "ё" },
+  { ru: "Ж ж", rom: "zheh",          en: "zh — like 's' in 'measure'",   say: "ж" },
+  { ru: "З з", rom: "zeh",           en: "z — like in 'zoo'",            say: "з" },
+  { ru: "И и", rom: "ee",            en: "ee — like in 'see'",           say: "и" },
+  { ru: "Й й", rom: "ee KRAT-ka-ye", en: "y — like in 'boy'",            say: "й" },
+  { ru: "К к", rom: "kah",           en: "k — like in 'kit'",            say: "к" },
+  { ru: "Л л", rom: "el",            en: "l — like in 'lamp'",           say: "л" },
+  { ru: "М м", rom: "em",            en: "m — like in 'map'",            say: "м" },
+  { ru: "Н н", rom: "en",            en: "n — like in 'note'",           say: "н" },
+  { ru: "О о", rom: "oh",            en: "o — like in 'more'",           say: "о" },
+  { ru: "П п", rom: "peh",           en: "p — like in 'pet'",            say: "п" },
+  { ru: "Р р", rom: "er",            en: "r — rolled, like Spanish 'r'", say: "р" },
+  { ru: "С с", rom: "es",            en: "s — like in 'sun'",            say: "с" },
+  { ru: "Т т", rom: "teh",           en: "t — like in 'top'",            say: "т" },
+  { ru: "У у", rom: "oo",            en: "oo — like in 'boot'",          say: "у" },
+  { ru: "Ф ф", rom: "ef",            en: "f — like in 'fish'",           say: "ф" },
+  { ru: "Х х", rom: "khah",          en: "kh — like 'ch' in 'loch'",     say: "х" },
+  { ru: "Ц ц", rom: "tseh",          en: "ts — like in 'cats'",          say: "ц" },
+  { ru: "Ч ч", rom: "cheh",          en: "ch — like in 'chip'",          say: "ч" },
+  { ru: "Ш ш", rom: "shah",          en: "sh — like in 'shop'",          say: "ш" },
+  { ru: "Щ щ", rom: "shchah",        en: "shch — soft 'sh', 'fresh sheep'", say: "щ" },
+  { ru: "Ъ ъ", rom: "tvyor-dy znak", en: "hard sign — no sound of its own", say: "твёрдый знак" },
+  { ru: "Ы ы", rom: "y",             en: "y — hard 'i', like in 'ill'",  say: "ы" },
+  { ru: "Ь ь", rom: "myah-ky znak",  en: "soft sign — softens the letter before", say: "мягкий знак" },
+  { ru: "Э э", rom: "eh",            en: "e — like in 'end'",            say: "э" },
+  { ru: "Ю ю", rom: "yoo",           en: "yu — like in 'use'",           say: "ю" },
+  { ru: "Я я", rom: "yah",           en: "ya — like in 'yard'",          say: "я" },
+];
+
 const DAYS = [
   { ru: "понедельник", rom: "pa-nya-DYEL-nik", en: "Monday" },
   { ru: "вторник",     rom: "VTOR-nik",        en: "Tuesday" },
@@ -147,7 +188,7 @@ function speak(text, cardEl) {
 }
 
 // ---------- Rendering ----------
-function makeCard({ ru, rom, en, badge }, idx) {
+function makeCard({ ru, rom, en, badge, say }, idx) {
   const btn = document.createElement("button");
   btn.className = `card c${idx % 9}`;
   btn.type = "button";
@@ -161,7 +202,7 @@ function makeCard({ ru, rom, en, badge }, idx) {
     ${en ? `<p class="card-english">${en}</p>` : ""}
   `;
 
-  btn.addEventListener("click", () => speak(ru, btn));
+  btn.addEventListener("click", () => speak(say || ru, btn));
   return btn;
 }
 
@@ -174,6 +215,7 @@ function fillGrid(id, items, withBadge) {
   });
 }
 
+fillGrid("grid-alphabet", ALPHABET, false);
 fillGrid("grid-days", DAYS, false);
 fillGrid("grid-months", MONTHS, false);
 fillGrid("grid-verbs", VERBS, false);
@@ -184,6 +226,7 @@ fillGrid("grid-numbers-big", NUMBERS_BIG, true);
 // ---------- Tabs ----------
 const tabs = document.querySelectorAll(".tab");
 const panels = {
+  alphabet: document.getElementById("panel-alphabet"),
   numbers: document.getElementById("panel-numbers"),
   days: document.getElementById("panel-days"),
   months: document.getElementById("panel-months"),

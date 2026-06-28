@@ -23,7 +23,10 @@
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Lesson topics">
-    <button class="tab is-active" role="tab" aria-selected="true" data-tab="numbers">
+    <button class="tab is-active" role="tab" aria-selected="true" data-tab="alphabet">
+      <span class="tab-emoji" aria-hidden="true">🔤</span> Alphabet
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="numbers">
       <span class="tab-emoji" aria-hidden="true">🔢</span> Counting
     </button>
     <button class="tab" role="tab" aria-selected="false" data-tab="days">
@@ -47,7 +50,12 @@
       Text-to-Speech / Accessibility settings.
     </div>
 
-    <section id="panel-numbers" class="panel is-active" role="tabpanel" aria-label="Counting">
+    <section id="panel-alphabet" class="panel is-active" role="tabpanel" aria-label="Alphabet">
+      <p class="panel-intro">The 33 letters of the Russian alphabet. Each card shows the letter, its name, and the sound it makes. Tap to listen.</p>
+      <div class="card-grid" id="grid-alphabet"></div>
+    </section>
+
+    <section id="panel-numbers" class="panel" role="tabpanel" aria-label="Counting" hidden>
       <p class="panel-intro">Start with <strong>1–20</strong>, then explore the bigger round numbers below. Tap a card to listen.</p>
       <h2 class="group-heading">Zero to Twenty · Ноль – Двадцать</h2>
       <div class="card-grid" id="grid-numbers-basic"></div>

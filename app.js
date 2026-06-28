@@ -57,6 +57,42 @@ const NUMBERS_BASIC = [
   { n: 20, ru: "двадцать",     rom: "DVAT-sat" },
 ];
 
+// 20 of the most common everyday verbs, in dictionary (infinitive) form.
+const VERBS = [
+  { ru: "быть",      rom: "byt",          en: "to be" },
+  { ru: "говорить",  rom: "ga-va-REET",   en: "to speak / say" },
+  { ru: "знать",     rom: "znat",         en: "to know" },
+  { ru: "думать",    rom: "DOO-mat",      en: "to think" },
+  { ru: "хотеть",    rom: "kha-TYET",     en: "to want" },
+  { ru: "мочь",      rom: "moch",         en: "to be able / can" },
+  { ru: "идти",      rom: "eed-TEE",      en: "to go (on foot)" },
+  { ru: "делать",    rom: "DYE-lat",      en: "to do / make" },
+  { ru: "видеть",    rom: "VEE-dyet",     en: "to see" },
+  { ru: "любить",    rom: "lyu-BEET",     en: "to love / like" },
+  { ru: "жить",      rom: "zhit",         en: "to live" },
+  { ru: "есть",      rom: "yest",         en: "to eat" },
+  { ru: "пить",      rom: "peet",         en: "to drink" },
+  { ru: "читать",    rom: "chee-TAT",     en: "to read" },
+  { ru: "писать",    rom: "pee-SAT",      en: "to write" },
+  { ru: "работать",  rom: "ra-BO-tat",    en: "to work" },
+  { ru: "понимать",  rom: "pa-nee-MAT",   en: "to understand" },
+  { ru: "давать",    rom: "da-VAT",       en: "to give" },
+  { ru: "спать",     rom: "spat",         en: "to sleep" },
+  { ru: "слушать",   rom: "SLOO-shat",    en: "to listen" },
+];
+
+// Parts / times of the day.
+const TIMES = [
+  { ru: "утро",    rom: "OO-tra",      en: "morning" },
+  { ru: "день",    rom: "dyen",        en: "day / afternoon" },
+  { ru: "вечер",   rom: "VYE-cher",    en: "evening" },
+  { ru: "ночь",    rom: "noch",        en: "night" },
+  { ru: "полдень", rom: "POL-dyen",    en: "noon / midday" },
+  { ru: "полночь", rom: "POL-noch",    en: "midnight" },
+  { ru: "рассвет", rom: "ras-SVYET",   en: "dawn / sunrise" },
+  { ru: "закат",   rom: "za-KAT",      en: "sunset" },
+];
+
 const NUMBERS_BIG = [
   { n: 30,   ru: "тридцать",   rom: "TREE-tsat" },
   { n: 40,   ru: "сорок",      rom: "SO-rak" },
@@ -140,6 +176,8 @@ function fillGrid(id, items, withBadge) {
 
 fillGrid("grid-days", DAYS, false);
 fillGrid("grid-months", MONTHS, false);
+fillGrid("grid-verbs", VERBS, false);
+fillGrid("grid-times", TIMES, false);
 fillGrid("grid-numbers-basic", NUMBERS_BASIC, true);
 fillGrid("grid-numbers-big", NUMBERS_BIG, true);
 
@@ -149,6 +187,8 @@ const panels = {
   numbers: document.getElementById("panel-numbers"),
   days: document.getElementById("panel-days"),
   months: document.getElementById("panel-months"),
+  verbs: document.getElementById("panel-verbs"),
+  times: document.getElementById("panel-times"),
 };
 
 tabs.forEach((tab) => {

@@ -60,18 +60,38 @@ const DAYS = [
 ];
 
 const MONTHS = [
-  { ru: "январь",   rom: "yan-VAR",      en: "January" },
-  { ru: "февраль",  rom: "fev-RAL",      en: "February" },
-  { ru: "март",     rom: "mart",         en: "March" },
-  { ru: "апрель",   rom: "ap-RYEL",      en: "April" },
-  { ru: "май",      rom: "migh",         en: "May" },
-  { ru: "июнь",     rom: "ee-YUN",       en: "June" },
-  { ru: "июль",     rom: "ee-YUL",       en: "July" },
-  { ru: "август",   rom: "AV-gust",      en: "August" },
-  { ru: "сентябрь", rom: "sen-TYABR",    en: "September" },
-  { ru: "октябрь",  rom: "ak-TYABR",     en: "October" },
-  { ru: "ноябрь",   rom: "na-YABR",      en: "November" },
-  { ru: "декабрь",  rom: "dye-KABR",     en: "December" },
+  { ru: "январь",   rom: "yan-VAR",   en: "January",   emoji: "❄️" },
+  { ru: "февраль",  rom: "fev-RAL",   en: "February",  emoji: "⛄" },
+  { ru: "март",     rom: "mart",      en: "March",     emoji: "🌱" },
+  { ru: "апрель",   rom: "ap-RYEL",   en: "April",     emoji: "🌷" },
+  { ru: "май",      rom: "migh",      en: "May",       emoji: "🌸" },
+  { ru: "июнь",     rom: "ee-YUN",    en: "June",      emoji: "☀️" },
+  { ru: "июль",     rom: "ee-YUL",    en: "July",      emoji: "🏖️" },
+  { ru: "август",   rom: "AV-gust",   en: "August",    emoji: "🌻" },
+  { ru: "сентябрь", rom: "sen-TYABR", en: "September", emoji: "🍂" },
+  { ru: "октябрь",  rom: "ak-TYABR",  en: "October",   emoji: "🎃" },
+  { ru: "ноябрь",   rom: "na-YABR",   en: "November",  emoji: "🌧️" },
+  { ru: "декабрь",  rom: "dye-KABR",  en: "December",  emoji: "🎄" },
+];
+
+// Very short, high-value everyday phrases (greetings + essentials).
+const PHRASES = [
+  { ru: "Привет!",        rom: "pree-VYET",           en: "Hi! (informal)",          emoji: "👋" },
+  { ru: "Здравствуйте!",  rom: "ZDRAST-vooy-tye",     en: "Hello (formal)",          emoji: "🤝" },
+  { ru: "Спасибо!",       rom: "spa-SEE-ba",          en: "Thank you!",              emoji: "🙏" },
+  { ru: "Пожалуйста",     rom: "pa-ZHAL-sta",         en: "Please / You're welcome", emoji: "🤲" },
+  { ru: "Да",             rom: "da",                  en: "Yes",                     emoji: "✅" },
+  { ru: "Нет",            rom: "nyet",                en: "No",                      emoji: "🚫" },
+  { ru: "Извините",       rom: "eez-vee-NEE-tye",     en: "Excuse me / Sorry",       emoji: "🙇" },
+  { ru: "Как дела?",      rom: "kak dee-LA",          en: "How are you?",            emoji: "🙂" },
+  { ru: "Хорошо",         rom: "kha-ra-SHO",          en: "Good / Okay",             emoji: "👍" },
+  { ru: "Доброе утро",    rom: "DOB-ra-ye OO-tra",    en: "Good morning",            emoji: "🌅" },
+  { ru: "Добрый вечер",   rom: "DOB-ry VYE-cher",     en: "Good evening",            emoji: "🌆" },
+  { ru: "Спокойной ночи", rom: "spa-KOY-nuy NO-chee", en: "Good night",              emoji: "🌙" },
+  { ru: "До свидания",    rom: "da-svee-DA-nya",      en: "Goodbye",                 emoji: "👋" },
+  { ru: "Меня зовут…",    rom: "me-NYA za-VOOT",      en: "My name is…",             emoji: "🪪" },
+  { ru: "Я не понимаю",   rom: "ya nye pa-nee-MA-yu", en: "I don't understand",      emoji: "🤷" },
+  { ru: "Я тебя люблю",   rom: "ya tee-BYA lyub-LYU", en: "I love you",              emoji: "❤️" },
 ];
 
 const NUMBERS_BASIC = [
@@ -100,38 +120,38 @@ const NUMBERS_BASIC = [
 
 // 20 of the most common everyday verbs, in dictionary (infinitive) form.
 const VERBS = [
-  { ru: "быть",      rom: "byt",          en: "to be" },
-  { ru: "говорить",  rom: "ga-va-REET",   en: "to speak / say" },
-  { ru: "знать",     rom: "znat",         en: "to know" },
-  { ru: "думать",    rom: "DOO-mat",      en: "to think" },
-  { ru: "хотеть",    rom: "kha-TYET",     en: "to want" },
-  { ru: "мочь",      rom: "moch",         en: "to be able / can" },
-  { ru: "идти",      rom: "eed-TEE",      en: "to go (on foot)" },
-  { ru: "делать",    rom: "DYE-lat",      en: "to do / make" },
-  { ru: "видеть",    rom: "VEE-dyet",     en: "to see" },
-  { ru: "любить",    rom: "lyu-BEET",     en: "to love / like" },
-  { ru: "жить",      rom: "zhit",         en: "to live" },
-  { ru: "есть",      rom: "yest",         en: "to eat" },
-  { ru: "пить",      rom: "peet",         en: "to drink" },
-  { ru: "читать",    rom: "chee-TAT",     en: "to read" },
-  { ru: "писать",    rom: "pee-SAT",      en: "to write" },
-  { ru: "работать",  rom: "ra-BO-tat",    en: "to work" },
-  { ru: "понимать",  rom: "pa-nee-MAT",   en: "to understand" },
-  { ru: "давать",    rom: "da-VAT",       en: "to give" },
-  { ru: "спать",     rom: "spat",         en: "to sleep" },
-  { ru: "слушать",   rom: "SLOO-shat",    en: "to listen" },
+  { ru: "быть",     rom: "byt",        en: "to be",            emoji: "🧍" },
+  { ru: "говорить", rom: "ga-va-REET", en: "to speak / say",   emoji: "🗣️" },
+  { ru: "знать",    rom: "znat",       en: "to know",          emoji: "💡" },
+  { ru: "думать",   rom: "DOO-mat",    en: "to think",         emoji: "🤔" },
+  { ru: "хотеть",   rom: "kha-TYET",   en: "to want",          emoji: "🙋" },
+  { ru: "мочь",     rom: "moch",       en: "to be able / can", emoji: "💪" },
+  { ru: "идти",     rom: "eed-TEE",    en: "to go (on foot)",  emoji: "🚶" },
+  { ru: "делать",   rom: "DYE-lat",    en: "to do / make",     emoji: "🛠️" },
+  { ru: "видеть",   rom: "VEE-dyet",   en: "to see",           emoji: "👀" },
+  { ru: "любить",   rom: "lyu-BEET",   en: "to love / like",   emoji: "❤️" },
+  { ru: "жить",     rom: "zhit",       en: "to live",          emoji: "🏠" },
+  { ru: "есть",     rom: "yest",       en: "to eat",           emoji: "🍽️" },
+  { ru: "пить",     rom: "peet",       en: "to drink",         emoji: "🥤" },
+  { ru: "читать",   rom: "chee-TAT",   en: "to read",          emoji: "📖" },
+  { ru: "писать",   rom: "pee-SAT",    en: "to write",         emoji: "✍️" },
+  { ru: "работать", rom: "ra-BO-tat",  en: "to work",          emoji: "💼" },
+  { ru: "понимать", rom: "pa-nee-MAT", en: "to understand",    emoji: "🧠" },
+  { ru: "давать",   rom: "da-VAT",     en: "to give",          emoji: "🤲" },
+  { ru: "спать",    rom: "spat",       en: "to sleep",         emoji: "😴" },
+  { ru: "слушать",  rom: "SLOO-shat",  en: "to listen",        emoji: "👂" },
 ];
 
 // Parts / times of the day.
 const TIMES = [
-  { ru: "утро",    rom: "OO-tra",      en: "morning" },
-  { ru: "день",    rom: "dyen",        en: "day / afternoon" },
-  { ru: "вечер",   rom: "VYE-cher",    en: "evening" },
-  { ru: "ночь",    rom: "noch",        en: "night" },
-  { ru: "полдень", rom: "POL-dyen",    en: "noon / midday" },
-  { ru: "полночь", rom: "POL-noch",    en: "midnight" },
-  { ru: "рассвет", rom: "ras-SVYET",   en: "dawn / sunrise" },
-  { ru: "закат",   rom: "za-KAT",      en: "sunset" },
+  { ru: "утро",    rom: "OO-tra",    en: "morning",         emoji: "🌅" },
+  { ru: "день",    rom: "dyen",      en: "day / afternoon", emoji: "☀️" },
+  { ru: "вечер",   rom: "VYE-cher",  en: "evening",         emoji: "🌆" },
+  { ru: "ночь",    rom: "noch",      en: "night",           emoji: "🌙" },
+  { ru: "полдень", rom: "POL-dyen",  en: "noon / midday",   emoji: "🕛" },
+  { ru: "полночь", rom: "POL-noch",  en: "midnight",        emoji: "🌌" },
+  { ru: "рассвет", rom: "ras-SVYET", en: "dawn / sunrise",  emoji: "🌄" },
+  { ru: "закат",   rom: "za-KAT",    en: "sunset",          emoji: "🌇" },
 ];
 
 const NUMBERS_BIG = [
@@ -188,15 +208,17 @@ function speak(text, cardEl) {
 }
 
 // ---------- Rendering ----------
-function makeCard({ ru, rom, en, badge, say }, idx) {
+function makeCard({ ru, rom, en, badge, say, emoji }, idx) {
   const btn = document.createElement("button");
-  btn.className = `card c${idx % 9}`;
+  btn.className = `card c${idx % 9}${emoji ? " has-emoji" : ""}`;
   btn.type = "button";
   btn.setAttribute("aria-label", `${en ? en + ", " : ""}${ru}, pronounced ${rom}. Tap to hear.`);
 
   btn.innerHTML = `
+    <span class="card-gloss" aria-hidden="true"></span>
     ${badge !== undefined ? `<span class="card-badge">${badge}</span>` : ""}
     <span class="card-speaker" aria-hidden="true">🔊</span>
+    ${emoji ? `<span class="card-emoji" aria-hidden="true">${emoji}</span>` : ""}
     <p class="card-cyrillic">${ru}</p>
     <p class="card-roman">${rom}</p>
     ${en ? `<p class="card-english">${en}</p>` : ""}
@@ -216,6 +238,7 @@ function fillGrid(id, items, withBadge) {
 }
 
 fillGrid("grid-alphabet", ALPHABET, false);
+fillGrid("grid-phrases", PHRASES, false);
 fillGrid("grid-days", DAYS, false);
 fillGrid("grid-months", MONTHS, false);
 fillGrid("grid-verbs", VERBS, false);
@@ -227,6 +250,7 @@ fillGrid("grid-numbers-big", NUMBERS_BIG, true);
 const tabs = document.querySelectorAll(".tab");
 const panels = {
   alphabet: document.getElementById("panel-alphabet"),
+  phrases: document.getElementById("panel-phrases"),
   numbers: document.getElementById("panel-numbers"),
   days: document.getElementById("panel-days"),
   months: document.getElementById("panel-months"),

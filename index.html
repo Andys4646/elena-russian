@@ -7,7 +7,7 @@
   <meta name="description" content="A colourful beginner's guide to Russian: days of the week, months of the year, and counting. Tap any card to hear it spoken." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇷🇺</text></svg>" />
 </head>
@@ -25,6 +25,9 @@
   <nav class="tabs" role="tablist" aria-label="Lesson topics">
     <button class="tab is-active" role="tab" aria-selected="true" data-tab="alphabet">
       <span class="tab-emoji" aria-hidden="true">🔤</span> Alphabet
+    </button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="phrases">
+      <span class="tab-emoji" aria-hidden="true">💬</span> Phrases
     </button>
     <button class="tab" role="tab" aria-selected="false" data-tab="numbers">
       <span class="tab-emoji" aria-hidden="true">🔢</span> Counting
@@ -53,6 +56,11 @@
     <section id="panel-alphabet" class="panel is-active" role="tabpanel" aria-label="Alphabet">
       <p class="panel-intro">The 33 letters of the Russian alphabet. Each card shows the letter, its name, and the sound it makes. Tap to listen.</p>
       <div class="card-grid" id="grid-alphabet"></div>
+    </section>
+
+    <section id="panel-phrases" class="panel" role="tabpanel" aria-label="Phrases" hidden>
+      <p class="panel-intro">Short, everyday phrases to get you talking. Each has a picture cue. Tap to listen.</p>
+      <div class="card-grid" id="grid-phrases"></div>
     </section>
 
     <section id="panel-numbers" class="panel" role="tabpanel" aria-label="Counting" hidden>
